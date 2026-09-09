@@ -1,0 +1,50 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Spring Boot
+*.jar
+*.war
+*.ear
+spring-shell.log
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment
+.env
+.env.local
+.env.production
+*.env
+
+# Logs
+*.log
+logs/
+
+# IDEs
+.idea/
+*.iml
+.eclipse/
+.classpath
+.project
+.settings/
+*.class
+.DS_Store
+Thumbs.db
+
+# Upload directory
+uploads/
+
+# Local tools & agent workspace
+.tools/
+.gemini/
+
+# System
+*.swp
+*.swo
+
