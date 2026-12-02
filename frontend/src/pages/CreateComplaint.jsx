@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import adminService from '../services/adminService';
 import complaintService from '../services/complaintService';
 import { PlusCircle, Upload, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -27,7 +26,7 @@ export default function CreateComplaint() {
 
   const loadCategories = async () => {
     try {
-      const data = await adminService.getCategories();
+      const data = await complaintService.getCategories();
       setCategories(data || []);
       if (data && data.length > 0) {
         setFormData(prev => ({ ...prev, categoryId: data[0].id }));

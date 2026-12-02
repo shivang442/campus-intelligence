@@ -1,0 +1,29 @@
+# Frontend & Node artifacts (deployed separately to Vercel)
+frontend/
+node_modules/
+
+# Build outputs & local portable tools
+target/
+.tools/
+uploads/
+*.jar
+*.war
+*.log
+
+# Git & editor files
+.git/
+.gitignore
+.gemini/
+.idea/
+.vscode/
+*.iml
+
+# Documentation & local scripts
+docs/
+*.md
+run-project.bat
+
+# Secrets & local env files (never bake into image)
+.env
+.env.*
+!.env.example

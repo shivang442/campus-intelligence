@@ -1,5 +1,6 @@
 package com.campus.intelligence.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -16,6 +17,7 @@ import java.util.List;
         @Index(name = "idx_mi_department", columnList = "department_id")
     })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class MasterIncident {
 
     @Id
@@ -58,6 +60,7 @@ public class MasterIncident {
 
     // Back reference - complaints are linked via FK on complaint side
     @OneToMany(mappedBy = "masterIncident", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({"masterIncident", "statusHistory", "comments", "attachments", "resolutionFeedback", "student", "assignedTo", "department", "category", "hibernateLazyInitializer", "handler"})
     @Builder.Default
     private List<Complaint> linkedComplaints = new ArrayList<>();
 

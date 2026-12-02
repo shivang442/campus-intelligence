@@ -4,6 +4,14 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:3}
+      minimum-idle: ${DB_POOL_MIN:1}
+      max-lifetime: 270000
+      idle-timeout: 120000
+      keepalive-time: 180000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
 
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
@@ -14,3 +22,8 @@ spring:
   h2:
     console:
       enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}

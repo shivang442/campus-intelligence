@@ -1,6 +1,11 @@
 import apiClient from './apiClient';
 
 const complaintService = {
+  getCategories: async () => {
+    const response = await apiClient.get('/categories');
+    return response.data.data;
+  },
+
   create: async (data) => {
     const response = await apiClient.post('/complaints', data);
     return response.data.data;
